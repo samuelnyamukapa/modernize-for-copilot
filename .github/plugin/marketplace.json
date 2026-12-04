@@ -22,14 +22,6 @@
         "java",
         "migration"
       ]
-    },
-    {
-      "name": "modernize-probe",
-      "source": "./spike/probe-plugin",
-      "version": "0.0.1",
-      "description": "Throwaway spike probe for modernize-for-copilot development. Not for general use.",
-      "license": "Apache-2.0",
-      "category": "development"
     }
   ]
 }
