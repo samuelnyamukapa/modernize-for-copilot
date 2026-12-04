@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3 (2026-12-04)
+
+### Changed
+
+- **Ready for the Awesome Copilot marketplace.** `plugin.json` now has the `canvas` keyword and sets `extensions.com.github.copilot.logo` to `assets/preview.png`, a screenshot of the live status canvas. That is what Awesome Copilot requires of a plugin that ships a canvas extension. `convert/sync.py` copies the image from `convert/preview.png`, so a re-sync keeps it.
+- **The marketplace lists only `modernize`.** The spike probe (`modernize-probe`) is no longer offered to people who add the marketplace. It stays in `spike/` for development, where `copilot --plugin-dir spike/probe-plugin` still loads it.
+
 ## 1.1.2 (2026-10-20)
 
 ### Changed

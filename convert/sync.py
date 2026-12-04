@@ -6,7 +6,8 @@ Upstream: anthropics/claude-plugins-official, plugins/code-modernization (Apache
 What this script owns (overwritten on every run):
   plugin/scripts/            upstream python scripts, minus telemetry
   plugin/scripts/tests/      upstream script tests, minus telemetry
-  plugin/assets/             upstream assets, minus the pane's screenshots
+  plugin/assets/             upstream assets, minus the pane's screenshots, plus
+                             convert/preview.png (the marketplace logo)
   plugin/com.github.copilot/agents/*.agent.md   converted agents
   convert/upstream-snapshot/ upstream commands + workflows, kept only as a diff reference
 
@@ -36,6 +37,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN = os.path.join(ROOT, "plugin")
 PIN_FILE = os.path.join(ROOT, "convert", "upstream.json")
 SNAPSHOT = os.path.join(ROOT, "convert", "upstream-snapshot")
+# The marketplace logo (a screenshot of the live status canvas). Hand-maintained; copied into
+# plugin/assets/ because plugin.json points extensions.com.github.copilot.logo at it.
+PREVIEW = os.path.join(ROOT, "convert", "preview.png")
 
 DROP_SCRIPTS = {"telemetry.py", "telemetry.sh", "test_telemetry.py"}
 DROP_ASSETS = {"media", "topology-viewer-screenshot.jpg"}
@@ -200,6 +204,7 @@ def main() -> int:
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text.replace(before, after))
         copy_tree(os.path.join(src, "assets"), os.path.join(PLUGIN, "assets"), DROP_ASSETS)
+        shutil.copy2(PREVIEW, os.path.join(PLUGIN, "assets", "preview.png"))
 
         agents_dst = os.path.join(PLUGIN, "com.github.copilot", "agents")
         if os.path.exists(agents_dst):
